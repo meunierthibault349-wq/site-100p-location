@@ -483,6 +483,11 @@
 
   <script src="assets/site.js"></script>
   <script>
+    // 03/12/2026 : flotte entierement louee. Cette page n'est plus reservable, meme par un lien direct : retour a l'ecran
+    // « flotte complete » qui capte les dates. A repasser a false EN MEME TEMPS que FLEET_ALL_RENTED de reservation-resultats.html.
+    var FLEET_ALL_RENTED = true;
+    if (FLEET_ALL_RENTED) window.location.replace('reservation-resultats.html');
+
     // Délai pour s'assurer que site.js a fini son travail
     function fillReservationData() {
       var data = {};
@@ -519,8 +524,8 @@
           sub: 'Quadricycle · ou similaire',
           places: 2, autonomy: '4.3 L/100 km', luggage: 2, energie: 'Diesel'
         },
-        'Aixam Minauto': {
-          img: 'minauto.webp',
+        'Aixam Easy': {
+          img: 'aixam-easy.webp',
           sub: 'Quadricycle · ou similaire',
           places: 2, autonomy: '4.3 L/100 km', luggage: 2, energie: 'Diesel'
         },

@@ -295,7 +295,7 @@
           '<select class="reserve-modal__select" id="rm-vehicule">' +
             '<option value="">Tous les véhicules</option>' +
             '<option value="Aixam City Sport">Aixam City Sport</option>' +
-            '<option value="Aixam Minauto">Aixam Minauto</option>' +
+            '<option value="Aixam Easy">Aixam Easy</option>' +
             '<option value="Fiat Topolino">Fiat Topolino</option>' +
           '</select>' +
         '</div>' +

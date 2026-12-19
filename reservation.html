@@ -488,6 +488,15 @@
     var FLEET_ALL_RENTED = false; // 18/12/2026 : une Aixam City Sport de nouveau reservable
     if (FLEET_ALL_RENTED) window.location.replace('reservation-resultats.html');
 
+    // 19/12/2026 : voitures reservables aujourd'hui. Une voiture louee choisie ailleurs (onglet ancien, lien direct)
+    // renvoie au choix du vehicule. Garder la meme liste que VEHICLES de reservation-resultats.html.
+    var DISPONIBLES = ['Aixam City Sport'];
+    var dejaChoisi = sessionStorage.getItem('selectedVehicle');
+    if (dejaChoisi && DISPONIBLES.indexOf(dejaChoisi) === -1) {
+      ['selectedVehicle', 'selectedVehiclePrice', 'selectedVehicleData', 'preselectedVehicle'].forEach(function (k) { sessionStorage.removeItem(k); });
+      window.location.replace('reservation-resultats.html');
+    }
+
     // Délai pour s'assurer que site.js a fini son travail
     function fillReservationData() {
       var data = {};

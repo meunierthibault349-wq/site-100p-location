@@ -4680,9 +4680,10 @@
       // Tarifs journaliers — grille officielle client du 17/07/2026.
       // Source de verite : offres.html. Toute modification doit y etre repercutee.
       var VEHICLES = [
-        { name: 'Aixam City Sport', price: 30, desc: 'Thermique · 45 km/h · 4.3 L/100 km' },
-        { name: 'Aixam Easy',    price: 25, desc: 'Thermique · 45 km/h · compacte et maniable' },
-        { name: 'Fiat Topolino',    price: 22, desc: 'Électrique · 45 km/h · ville et proximité' }
+        // 19/12/2026 : seulement les voitures disponibles, comme dans reservation-resultats.html (Easy et Topolino louees, a remettre a leur retour).
+        { name: 'Aixam City Sport', price: 30, desc: 'Thermique · 45 km/h · 4.3 L/100 km' }
+        // { name: 'Aixam Easy',    price: 25, desc: 'Thermique · 45 km/h · compacte et maniable' },
+        // { name: 'Fiat Topolino',    price: 22, desc: 'Électrique · 45 km/h · ville et proximité' }
       ];
 
       var state = {

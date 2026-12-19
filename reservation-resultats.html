@@ -1193,6 +1193,12 @@
         return VEHICLES.find(function (v) { return v.name === name; });
       }
 
+      // 19/12/2026 : une voiture louee memorisee ailleurs n'est pas un choix valable, on repart du choix du vehicule.
+      if (state.vehicle && !getVehicle(state.vehicle)) {
+        state.vehicle = '';
+        ['preselectedVehicle', 'selectedVehicle', 'selectedVehiclePrice'].forEach(function (k) { sessionStorage.removeItem(k); });
+      }
+
       function formatPeriod() {
         var d = getBookingData();
         if (!d.date_depart || !d.date_retour) return '—';
@@ -1371,7 +1377,7 @@
         } else {
           eyebrow.textContent = 'Étape 1 / 2';
           setTitleChoose();
-          lede.textContent = VEHICLES.length + ' voitures sans permis disponibles à la location à ' + (d.agence || 'votre secteur') + ' pour votre période.';
+          lede.textContent = (VEHICLES.length > 1 ? VEHICLES.length + ' voitures sans permis disponibles' : 'Une voiture sans permis disponible') + ' à la location à ' + (d.agence || 'votre secteur') + ' pour votre période.';
         }
       }
 
